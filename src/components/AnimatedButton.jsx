@@ -7,7 +7,7 @@ export default function AnimatedButton({
   style,
   textStyle,
   disabled = false,
-  variant = 'primary' // 'primary', 'secondary', 'ghost', 'danger'
+  variant = 'primary'
 }) {
   const scaleAnim = useRef(new Animated.Value(1)).current;
 

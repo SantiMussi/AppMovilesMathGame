@@ -57,14 +57,12 @@ export const useGameEngine = ({ difficulty, mode, totalIterations, maxTimePerQue
 
     const nextIter = currentIterationRef.current;
 
-    // Classic, true-false, multiple-choice: end after totalIterations
     if (mode !== 'time-attack' && nextIter > totalIterations) {
       setIsGameOver(true);
       isGameOverRef.current = true;
       return;
     }
     
-    // Time-attack: reduce per-question time on correct answers
     let newTimeLimit = timeLimit;
     if (mode === 'time-attack' && wasCorrect) {
       newTimeLimit = Math.max(2000, timeLimit * 0.92);
